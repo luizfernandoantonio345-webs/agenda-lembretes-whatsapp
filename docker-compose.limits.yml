@@ -1,0 +1,23 @@
+# Limites de memoria por container — impede que UM servico (ex.: Evolution/WhatsApp)
+# consuma toda a RAM e trave o servidor inteiro (foi o que derrubou a producao).
+#
+# Use JUNTO dos outros dois:
+#   docker compose -f docker-compose.yml -f docker-compose.evolution.yml -f docker-compose.limits.yml up -d
+#
+# Soma dos limites ~3,3 GB; a maquina tem 7,8 GB -> sobra folga + o swap como colchao.
+services:
+  backend:
+    mem_limit: 768m
+    restart: always
+  caddy:
+    mem_limit: 192m
+    restart: always
+  evolution:
+    mem_limit: 1536m
+    restart: always
+  evolution-postgres:
+    mem_limit: 640m
+    restart: always
+  evolution-redis:
+    mem_limit: 192m
+    restart: always

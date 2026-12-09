@@ -1,0 +1,66 @@
+# Evolution API (WhatsApp) + Postgres + Redis.
+#
+# Use JUNTO com o docker-compose.yml principal, no mesmo projeto:
+#   docker compose -f docker-compose.yml -f docker-compose.evolution.yml up -d --build
+#
+# Assim os dois arquivos compartilham a MESMA rede interna do Docker: o backend
+# fala com a Evolution pelo nome do serviço (http://evolution:8080) e a Evolution
+# NÃO fica exposta na internet (nenhuma porta publicada para fora).
+#
+# No backend/.env (produção), aponte para o serviço interno:
+#   MODO_ENVIO=evolution
+#   EVOLUTION_URL=http://evolution:8080
+#   EVOLUTION_KEY=<a mesma chave de AUTHENTICATION_API_KEY abaixo>
+
+services:
+  evolution:
+    image: evoapicloud/evolution-api:v2.3.1   # confira a última tag v2 em doc.evolution-api.com
+    restart: always
+    depends_on:
+      - evolution-postgres
+      - evolution-redis
+    environment:
+      # chave global da Evolution — TROQUE por um valor forte e use o MESMO em backend/.env (EVOLUTION_KEY)
+      AUTHENTICATION_API_KEY: ${EVOLUTION_KEY:-troque-esta-chave-global}
+      # banco
+      DATABASE_ENABLED: "true"
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_URI: postgresql://evolution:evolution@evolution-postgres:5432/evolution
+      DATABASE_CONNECTION_CLIENT_NAME: evolution
+      DATABASE_SAVE_DATA_INSTANCE: "true"
+      DATABASE_SAVE_DATA_NEW_MESSAGE: "false"
+      DATABASE_SAVE_MESSAGE_UPDATE: "false"
+      DATABASE_SAVE_DATA_CONTACTS: "false"
+      DATABASE_SAVE_DATA_CHATS: "false"
+      # cache — Redis DESLIGADO de propósito: o cache Redis da sessão Baileys
+      # causa erros "Bad MAC" (sessão corrompida / mensagens presas em "Aguardando").
+      # Com cache local, a sessão fica consistente e estável.
+      CACHE_REDIS_ENABLED: "false"
+      CACHE_LOCAL_ENABLED: "true"
+    volumes:
+      - evolution_instances:/evolution/instances
+    # Sem "ports": a Evolution só é acessível de dentro da rede do Docker (pelo backend).
+    # Para depurar do próprio servidor, descomente (fica só no localhost do VPS):
+    # ports:
+    #   - "127.0.0.1:8080:8080"
+
+  evolution-postgres:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: evolution
+      POSTGRES_PASSWORD: evolution
+      POSTGRES_DB: evolution
+    volumes:
+      - evolution_pg:/var/lib/postgresql/data
+
+  evolution-redis:
+    image: redis:7-alpine
+    restart: always
+    volumes:
+      - evolution_redis:/data
+
+volumes:
+  evolution_instances:
+  evolution_pg:
+  evolution_redis:

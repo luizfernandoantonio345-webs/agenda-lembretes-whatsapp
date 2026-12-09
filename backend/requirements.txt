@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+sqlalchemy
+apscheduler
+httpx
+python-dotenv
+tzdata
+bcrypt
+pyjwt

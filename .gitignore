@@ -1,0 +1,35 @@
+# --- Segredos e dados (NUNCA versionar) ---
+backend/.env
+backend/.env.bak*
+env.safe*
+backend/data/
+dados/
+*.db
+*.db-shm
+*.db-wal
+jwt_secret
+*.key
+*.pem
+
+# --- Dependências e builds ---
+venv/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+dist/
+dist_build/
+*.tsbuildinfo
+
+# --- Backups e lixo ---
+frontend_backup_*/
+dist_backup_*/
+*.log
+qr_teste.png
+.DS_Store
+Thumbs.db
+
+# Scripts de rascunho (contêm número pessoal)
+/_diag.py
+/_sendtest.py

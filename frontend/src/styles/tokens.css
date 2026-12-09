@@ -1,0 +1,142 @@
+/* ============================================================
+   Design tokens — a única fonte de verdade de cor, tipo e espaço.
+   Para vender como SaaS: troque só --brand-* por empresa.
+   ============================================================ */
+:root {
+  /* marca */
+  --brand: #8e2453;
+  --brand-hover: #6e1a40;
+  --brand-soft: #f6e6ee;
+  --brand-ink: #ffffff;
+
+  /* superfícies */
+  --bg: #f7f3f1;
+  --surface: #ffffff;
+  --surface-2: #fbf8f7;
+  --surface-sunken: #ede6e3;
+  --overlay: rgb(31 26 28 / 0.45);
+
+  /* texto */
+  --text: #1f1a1c;
+  --text-muted: #6b5f64;
+  --text-faint: #9a8e92;
+
+  /* bordas */
+  --border: #e9e1de;
+  --border-soft: #f2eae7;
+  --border-dashed: #d9ccc8;
+
+  /* status */
+  --ok: #1f6b44;
+  --ok-soft: #e6f4ec;
+  --warn: #7a5000;
+  --warn-soft: #fbf1dc;
+  --info: #2f4c8c;
+  --info-soft: #e8eefa;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --wa-bubble: #e7f7e0;
+
+  /* tipografia */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-base: 14px;
+  --fs-lg: 15px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 28px;
+
+  /* espaço (grade de 4px) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+
+  /* raios */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --r-full: 999px;
+
+  /* sombras */
+  --shadow-sm: 0 1px 3px rgb(31 26 28 / 0.08);
+  --shadow-fab: 0 8px 24px rgb(142 36 83 / 0.32);
+  --shadow-sheet: 0 -8px 40px rgb(31 26 28 / 0.18);
+
+  /* movimento */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 220ms;
+
+  /* layout */
+  --nav-h: 72px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --maxw: 480px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --brand: #e0709e;
+    --brand-hover: #ec8db3;
+    --brand-soft: #3a1c2a;
+    --brand-ink: #1a1416;
+    --bg: #141012;
+    --surface: #1e191b;
+    --surface-2: #231d20;
+    --surface-sunken: #2a2326;
+    --overlay: rgb(0 0 0 / 0.6);
+    --text: #f4eef0;
+    --text-muted: #b7aaaf;
+    --text-faint: #85797e;
+    --border: #342c2f;
+    --border-soft: #2b2427;
+    --border-dashed: #4a3f43;
+    --ok: #6fd3a0;
+    --ok-soft: #173327;
+    --warn: #f0c46a;
+    --warn-soft: #3a2e15;
+    --info: #9db7f2;
+    --info-soft: #1c2640;
+    --danger: #ff8a80;
+    --danger-soft: #3d1a18;
+    --wa-bubble: #1f3a1c;
+    --shadow-fab: 0 8px 24px rgb(0 0 0 / 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme='dark'] {
+  --brand: #e0709e;
+  --brand-hover: #ec8db3;
+  --brand-soft: #3a1c2a;
+  --brand-ink: #1a1416;
+  --bg: #141012;
+  --surface: #1e191b;
+  --surface-2: #231d20;
+  --surface-sunken: #2a2326;
+  --overlay: rgb(0 0 0 / 0.6);
+  --text: #f4eef0;
+  --text-muted: #b7aaaf;
+  --text-faint: #85797e;
+  --border: #342c2f;
+  --border-soft: #2b2427;
+  --border-dashed: #4a3f43;
+  --ok: #6fd3a0;
+  --ok-soft: #173327;
+  --warn: #f0c46a;
+  --warn-soft: #3a2e15;
+  --info: #9db7f2;
+  --info-soft: #1c2640;
+  --danger: #ff8a80;
+  --danger-soft: #3d1a18;
+  --wa-bubble: #1f3a1c;
+  --shadow-fab: 0 8px 24px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}

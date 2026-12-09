@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./backend
+    restart: always
+    env_file: ./backend/.env
+    volumes:
+      - ./dados:/app/data
+    # permite o backend falar com a Evolution API instalada no mesmo servidor
+    # (porta 8080 da máquina). Se a Evolution estiver em outro servidor, use a URL dele no .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    # sem "ports": só o Caddy enxerga o backend (nada de acesso direto de fora)
+
+  caddy:
+    image: caddy:2
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - ./frontend/dist:/srv
+      - caddy_data:/data
+    depends_on:
+      - backend
+
+volumes:
+  caddy_data:

@@ -1,0 +1,21 @@
+# TESTE por IP (sem HTTPS):   deixe ":80"
+# PRODUÇÃO (obrigatório, senhas trafegam aqui): troque ":80" pelo seu domínio,
+# ex.: agenda.seudominio.com.br  -> o Caddy ativa HTTPS sozinho.
+:80 {
+    encode gzip
+
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer
+    }
+
+    handle_path /api/* {
+        reverse_proxy backend:8000
+    }
+    handle {
+        root * /srv
+        try_files {path} /index.html
+        file_server
+    }
+}
